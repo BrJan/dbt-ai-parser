@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dbt-failure-explainer"
+version = "0.1.0"
+description = "AI-assisted dbt failure explainer — parses run artifacts and summarizes root causes via Claude"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.49.0",
+    "click>=8.1",
+    "rich>=13.0",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+dbt-explain = "dbt_failure_explainer.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dbt_failure_explainer*"]

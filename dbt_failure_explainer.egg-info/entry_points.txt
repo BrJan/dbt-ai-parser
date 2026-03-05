@@ -1,0 +1,2 @@
+[console_scripts]
+dbt-explain = dbt_failure_explainer.cli:main

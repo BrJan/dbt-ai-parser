@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:docs.getdbt.com)",
+      "WebFetch(domain:schemas.getdbt.com)",
+      "WebFetch(domain:datnguye.github.io)",
+      "WebFetch(domain:dbterd.datnguyen.de)",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(/opt/homebrew/bin/python3:*)",
+      "Bash(/opt/homebrew/bin/pytest:*)",
+      "Bash(ANTHROPIC_API_KEY=\"\" /opt/homebrew/bin/dbt-explain:*)"
+    ]
+  }
+}

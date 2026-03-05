@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "dbt_schema_version": "https://schemas.getdbt.com/dbt/manifest/v12/manifest.json",
+    "dbt_version": "1.8.0",
+    "generated_at": "2026-03-04T09:55:00.000Z",
+    "invocation_id": "abc123",
+    "env": {}
+  },
+  "nodes": {
+    "model.jaffle_shop.stg_orders": {
+      "unique_id": "model.jaffle_shop.stg_orders",
+      "name": "stg_orders",
+      "resource_type": "model",
+      "original_file_path": "models/staging/stg_orders.sql",
+      "path": "staging/stg_orders.sql",
+      "package_name": "jaffle_shop",
+      "description": "Staged orders from the raw orders source table.",
+      "depends_on": {
+        "nodes": ["source.jaffle_shop.jaffle_shop.orders"],
+        "macros": []
+      },
+      "config": {
+        "materialized": "view",
+        "schema": "staging",
+        "tags": ["staging", "orders"],
+        "meta": {"owner": "data-engineering@example.com"}
+      },
+      "tags": ["staging", "orders"],
+      "meta": {"owner": "data-engineering@example.com"},
+      "compiled_code": null
+    },
+    "model.jaffle_shop.orders": {
+      "unique_id": "model.jaffle_shop.orders",
+      "name": "orders",
+      "resource_type": "model",
+      "original_file_path": "models/orders.sql",
+      "path": "orders.sql",
+      "package_name": "jaffle_shop",
+      "description": "Final orders mart joined with customer data.",
+      "depends_on": {
+        "nodes": [
+          "model.jaffle_shop.stg_orders",
+          "model.jaffle_shop.stg_customers"
+        ],
+        "macros": []
+      },
+      "config": {
+        "materialized": "table",
+        "schema": "marts",
+        "tags": ["marts", "orders"],
+        "meta": {"owner": "analytics@example.com"}
+      },
+      "tags": ["marts", "orders"],
+      "meta": {"owner": "analytics@example.com"},
+      "compiled_code": null
+    },
+    "test.jaffle_shop.not_null_orders_order_id.123": {
+      "unique_id": "test.jaffle_shop.not_null_orders_order_id.123",
+      "name": "not_null_orders_order_id",
+      "resource_type": "test",
+      "original_file_path": "models/orders.yml",
+      "path": "not_null_orders_order_id.sql",
+      "package_name": "jaffle_shop",
+      "description": "",
+      "depends_on": {
+        "nodes": ["model.jaffle_shop.orders"],
+        "macros": []
+      },
+      "config": {
+        "materialized": "test",
+        "severity": "ERROR",
+        "tags": [],
+        "meta": {}
+      },
+      "tags": [],
+      "meta": {},
+      "compiled_code": null
+    }
+  },
+  "sources": {
+    "source.jaffle_shop.jaffle_shop.orders": {
+      "unique_id": "source.jaffle_shop.jaffle_shop.orders",
+      "name": "orders",
+      "resource_type": "source",
+      "original_file_path": "models/sources.yml",
+      "path": "models/sources.yml",
+      "package_name": "jaffle_shop",
+      "description": "Raw orders from the application database.",
+      "depends_on": {"nodes": [], "macros": []},
+      "config": {"tags": [], "meta": {}},
+      "tags": [],
+      "meta": {}
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "dbt_schema_version": "https://schemas.getdbt.com/dbt/run-results/v5/run-results.json",
+    "dbt_version": "1.8.0",
+    "generated_at": "2026-03-04T10:00:00.000Z",
+    "invocation_id": "abc123"
+  },
+  "args": {"select": []},
+  "results": [
+    {
+      "unique_id": "model.jaffle_shop.stg_orders",
+      "status": "error",
+      "message": "Database Error in model stg_orders (models/staging/stg_orders.sql)\n  001003 (42000): SQL compilation error: Object 'RAW.JAFFLE_SHOP.ORDERS' does not exist or not authorized.",
+      "execution_time": 1.23,
+      "thread_id": "Thread-1",
+      "timing": [
+        {"name": "compile", "started_at": "2026-03-04T10:00:00Z", "completed_at": "2026-03-04T10:00:00.5Z"},
+        {"name": "execute", "started_at": "2026-03-04T10:00:00.5Z", "completed_at": "2026-03-04T10:00:01.73Z"}
+      ],
+      "compiled_code": "select\n    id as order_id,\n    customer_id,\n    order_date,\n    status\nfrom RAW.JAFFLE_SHOP.ORDERS",
+      "compiled": true,
+      "failures": null,
+      "adapter_response": {}
+    },
+    {
+      "unique_id": "model.jaffle_shop.orders",
+      "status": "error",
+      "message": "Database Error in model orders (models/orders.sql)\n  Compilation Error: Relation 'ANALYTICS.JAFFLE_SHOP.STG_ORDERS' does not exist.",
+      "execution_time": 0.45,
+      "thread_id": "Thread-2",
+      "timing": [],
+      "compiled_code": "select\n    o.order_id,\n    o.customer_id,\n    o.order_date,\n    o.status,\n    c.customer_name\nfrom ANALYTICS.JAFFLE_SHOP.STG_ORDERS o\nleft join ANALYTICS.JAFFLE_SHOP.STG_CUSTOMERS c on o.customer_id = c.customer_id",
+      "compiled": true,
+      "failures": null,
+      "adapter_response": {}
+    },
+    {
+      "unique_id": "test.jaffle_shop.not_null_orders_order_id.123",
+      "status": "skipped",
+      "message": "Skipped due to upstream failure",
+      "execution_time": 0.0,
+      "thread_id": "Thread-3",
+      "timing": [],
+      "compiled_code": null,
+      "compiled": false,
+      "failures": null,
+      "adapter_response": {}
+    }
+  ]
+}
